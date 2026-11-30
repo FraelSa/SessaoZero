@@ -1,0 +1,24 @@
+Django>=5.0,<5.3
+mongoengine>=0.29
+python-decouple>=3.8
+dnspython>=2.6
+
+# RF05 - recomendação de campanhas por similaridade de texto (TF-IDF)
+scikit-learn>=1.4
+
+# Chat em tempo real das campanhas - WebSockets
+channels>=4.0
+# Servidor ASGI necessário para os WebSockets do chat (e, quando listado em
+# INSTALLED_APPS, faz o `manage.py runserver` aceitar WebSocket também)
+daphne>=4.0
+# Camada de mensagens do chat em Redis, usada só quando REDIS_URL está definida
+# (settings.py). Sem ela, o chat usa a memória do processo (1 processo só).
+channels-redis>=4.2
+
+# Foto de perfil: validar, recortar e reduzir as imagens enviadas
+Pillow>=10.0
+
+# Produção (Render): servir CSS/imagens sem nginx e enviar e-mail pela API
+# da Brevo (o plano grátis do Render bloqueia o SMTP do Gmail)
+whitenoise>=6.6
+django-anymail>=12.0
